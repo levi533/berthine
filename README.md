@@ -4,7 +4,7 @@ Site vitrine et API Django pour les comptes, les estimations de transfert et les
 
 ## Démarrage local
 
-Python 3.11 ou plus récent est recommandé.
+Python 3.12 est utilisé sur Vercel; Python 3.11 ou plus récent convient en local.
 
 ```bash
 python3 -m venv .venv
@@ -41,7 +41,7 @@ Les requêtes JSON modifiant des données doivent inclure le jeton CSRF dans l'e
 
 ## Transferts réels
 
-Les taux affichés sont des estimations configurées dans `transfers/rates.py`. Aucun prestataire de paiement n'est configuré par défaut : l'API renvoie alors `503` et ne crée ni ne prétend avoir envoyé un transfert. Avant toute utilisation réelle, configurez `TRANSFER_PROVIDER_CLASS` avec une implémentation Python de `send_transfer(transfer, idempotency_key)` qui appelle un prestataire agréé et traite les résultats de façon idempotente.
+Les conversions interrogent le service de référence open.er-api.com (cache de 6 heures) et utilisent un repli indicatif signalé si le service est indisponible. Les cours ne constituent ni une offre ferme ni un taux de règlement. Les frais restent des paramètres applicatifs à valider commercialement. Aucun prestataire de paiement n'est configuré par défaut : l'API renvoie alors `503` et ne crée ni ne prétend avoir envoyé un transfert. Avant toute utilisation réelle, configurez `TRANSFER_PROVIDER_CLASS` avec une implémentation Python de `send_transfer(transfer, idempotency_key)` qui appelle un prestataire agréé et traite les résultats de façon idempotente.
 
 En production, définissez une clé `DJANGO_SECRET_KEY` forte, `DJANGO_DEBUG=False` et les hôtes dans `DJANGO_ALLOWED_HOSTS`. Utilisez HTTPS, configurez le prestataire et vérifiez les exigences réglementaires et de sécurité avant d'accepter des fonds.
 

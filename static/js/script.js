@@ -142,6 +142,10 @@ async function calculate() {
             })} ${destinationCurrency}`;
         document.getElementById("res-receive").textContent =
             formatCurrency(quote.receive_amount, destinationCurrency);
+        const rateStatus = document.getElementById("rate-status");
+        const rateUpdated = document.getElementById("rate-updated");
+        rateStatus.textContent = quote.rate_source === "open.er-api.com" ? "Taux de référence actualisé" : "Taux de secours indicatif";
+        rateUpdated.textContent = quote.rate_updated_at ? "Mis à jour : " + quote.rate_updated_at : "Cours de secours";
     } catch (error) {
         if (requestId !== quoteRequest) return;
         document.getElementById("res-fees").textContent = "Indisponible";
@@ -444,6 +448,17 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("source-country").addEventListener("change", updateDestinationOptions);
     document.getElementById("dest-country").addEventListener("change", calculate);
     document.getElementById("amount").addEventListener("input", calculate);
+    document.getElementById("swap-currencies").addEventListener("click", () => {
+        const source = document.getElementById("source-country");
+        const destination = document.getElementById("dest-country");
+        const previousSource = source.value;
+        const previousDestination = destination.value;
+        if (!(destinationsByCurrency[previousDestination] || []).includes(previousSource)) return;
+        source.value = previousDestination;
+        updateDestinationOptions();
+        destination.value = previousSource;
+        calculate();
+    });
     initializeCurrencySelectors().catch(error => {
         console.error("Currency API failed:", error);
         document.getElementById("res-fees").textContent = "Indisponible";

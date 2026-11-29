@@ -69,6 +69,13 @@ TEMPLATES = [
 
 WSGI_APPLICATION = "config.wsgi.application"
 
+DATABASE_URL = os.environ.get("DATABASE_URL", "").strip()
+if IS_VERCEL and not DATABASE_URL:
+    raise ImproperlyConfigured(
+        "DATABASE_URL must point to a persistent PostgreSQL database on Vercel. "
+        "SQLite is only supported for local development."
+    )
+
 DATABASES = {
     "default": dj_database_url.config(
         default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",

@@ -60,6 +60,7 @@
                         <select id="dest-country">
                         </select>
                     </div>
+                    <button id="swap-currencies" class="swap-currencies" type="button" aria-label="Inverser les devises">⇅ <span>Inverser les devises</span></button>
                     <div class="form-group">
                         <label id="amount-label" for="amount">Montant à envoyer</label>
                         <input type="number" id="amount" value="100" min="1" placeholder="Montant">
@@ -78,7 +79,8 @@
                             <div class="calc-value gold calc-value--detail" id="res-rate">—</div>
                         </div>
                     </div>
-                    <p class="quote-disclaimer">Taux indicatifs. Le montant définitif est confirmé par le prestataire avant tout envoi.</p>
+                    <div class="rate-meta"><span id="rate-status">Taux indicatif</span><span id="rate-updated"></span></div>
+                    <p class="quote-disclaimer">Conversion indicative, actualisée automatiquement lorsque le service de taux est disponible. Le montant définitif est confirmé par CinetPay avant tout envoi.</p>
                     <!-- Compliance Information Display -->
                     <div id="compliance-info" class="compliance-info hidden">
                         <div class="compliance-content">
