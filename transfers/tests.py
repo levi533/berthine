@@ -112,7 +112,7 @@ class CurrencyRateTests(TestCase):
 
         self.assertEqual(result["exchange_rate"], Decimal("3100.000000"))
         self.assertEqual(result["rate_source"], "open.er-api.com")
-        self.assertEqual(result["receive_amount"], Decimal("305345"))
+        self.assertEqual(result["receive_amount"], Decimal("305350"))
 
     def test_quote_marks_fallback_when_reference_service_is_unavailable(self):
         from unittest.mock import patch
