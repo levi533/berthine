@@ -1291,3 +1291,16 @@ textarea:focus {
         grid-template-columns: 1fr;
     }
 }
+
+/* Calculateur de change : hiérarchie visuelle, accessibilité et mobile. */
+.swap-currencies{display:inline-flex;align-items:center;gap:.5rem;margin:-.35rem 0 1rem;padding:.5rem .8rem;border:1px solid rgba(21,94,239,.18);border-radius:999px;background:#eef7ff;color:#155eef;font-size:.82rem;font-weight:700;transition:transform .18s ease,background .18s ease}
+.swap-currencies:hover{background:#dceeff;transform:translateY(-1px)}
+.swap-currencies:active{transform:scale(.98)}
+.rate-meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.4rem 1rem;margin:.9rem 0 .45rem;color:#155eef;font-size:.76rem;font-weight:700}
+#rate-updated{color:#627b94;font-weight:500}
+.quote-disclaimer{line-height:1.55}
+.hero .card{border-radius:22px;box-shadow:0 24px 65px rgba(16,63,117,.13)}
+.calc-result{position:relative;overflow:hidden;border:1px solid rgba(21,94,239,.18);background:linear-gradient(135deg,#eaf5ff,#f7fbff)}
+.calc-result::after{position:absolute;top:-2.5rem;right:-2rem;width:7rem;height:7rem;border-radius:50%;background:rgba(21,94,239,.06);content:""}
+.calc-result .calc-value{position:relative;z-index:1}
+@media(max-width:640px){.rate-meta{flex-direction:column}.swap-currencies{width:100%;justify-content:center}}
