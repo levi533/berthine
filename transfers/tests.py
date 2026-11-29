@@ -94,3 +94,34 @@ class TransferAPITests(TestCase):
         self.client.logout()
         response = self.client.get("/api/transfers/history/")
         self.assertEqual(response.status_code, 401)
+
+
+class CurrencyRateTests(TestCase):
+    def test_quote_uses_reference_rate_when_available(self):
+        from unittest.mock import patch
+        from decimal import Decimal
+        from .rates import quote
+
+        reference = {
+            "rates": {"EUR": Decimal("1"), "CDF": Decimal("3100")},
+            "source": "open.er-api.com",
+            "updated_at": "Tue, 01 Jan 2026 00:00:01 +0000",
+        }
+        with patch("transfers.rates.fetch_rates", return_value=reference):
+            result = quote("EUR", "CDF", Decimal("100"))
+
+        self.assertEqual(result["exchange_rate"], Decimal("3100.000000"))
+        self.assertEqual(result["rate_source"], "open.er-api.com")
+        self.assertEqual(result["receive_amount"], Decimal("305345"))
+
+    def test_quote_marks_fallback_when_reference_service_is_unavailable(self):
+        from unittest.mock import patch
+        from decimal import Decimal
+        from .rates import quote
+
+        with patch("transfers.rates.fetch_rates", return_value=None):
+            result = quote("EUR", "CDF", Decimal("100"))
+
+        self.assertEqual(result["rate_source"], "fallback_indicatif")
+        self.assertIsNone(result["rate_updated_at"])
+        self.assertTrue(result["indicative"])
