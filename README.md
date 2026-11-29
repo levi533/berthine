@@ -4,7 +4,7 @@ Site vitrine et API Django pour les comptes, les estimations de transfert et les
 
 ## Démarrage local
 
-Python 3.11 ou plus récent est recommandé.
+Python 3.12 est utilisé sur Vercel; Python 3.11 ou plus récent convient en local.
 
 ```bash
 python3 -m venv .venv
