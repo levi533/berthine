@@ -125,3 +125,19 @@ class CurrencyRateTests(TestCase):
         self.assertEqual(result["rate_source"], "fallback_indicatif")
         self.assertIsNone(result["rate_updated_at"])
         self.assertTrue(result["indicative"])
+
+
+    def test_fetch_rates_rejects_malformed_payloads(self):
+        from io import BytesIO
+        from unittest.mock import patch
+        from .rates import fetch_rates
+
+        for body in (
+            b'[]',
+            b'{"result":"success","base_code":"EUR","rates":[]}',
+            b'{"result":"success","base_code":"EUR","rates":{"CDF":"invalid"}}',
+            b'{"result":"success","base_code":"EUR","rates":{"CDF":"NaN"}}',
+        ):
+            with self.subTest(body=body), patch("transfers.rates.cache.get", return_value=None), \
+                    patch("transfers.rates.urlopen", return_value=BytesIO(body)):
+                self.assertIsNone(fetch_rates("EUR"))
