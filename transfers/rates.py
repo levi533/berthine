@@ -1,4 +1,4 @@
-from decimal import Decimal, ROUND_HALF_UP
+from decimal import Decimal, InvalidOperation, ROUND_HALF_UP
 from datetime import datetime, timezone
 import json
 import logging
@@ -62,14 +62,16 @@ def fetch_rates(source):
     try:
         with urlopen(request, timeout=3) as response:
             payload = json.loads(response.read().decode("utf-8"))
-        if payload.get("result") != "success" or payload.get("base_code") != source:
+        if not isinstance(payload, dict) or payload.get("result") != "success" or payload.get("base_code") != source:
             raise ValueError("Invalid FX response")
-        raw_rates = payload.get("rates", {})
+        raw_rates = payload.get("rates")
+        if not isinstance(raw_rates, dict):
+            raise ValueError("Invalid FX rates")
         rates = {}
         for code, value in raw_rates.items():
             if code in CURRENCIES and value is not None:
                 parsed = Decimal(str(value))
-                if parsed > 0:
+                if parsed.is_finite() and parsed > 0:
                     rates[code] = parsed
         rates[source] = Decimal("1")
         if len(rates) < 2:
@@ -77,7 +79,7 @@ def fetch_rates(source):
         data = {"rates": rates, "updated_at": payload.get("time_last_update_utc"), "source": "open.er-api.com"}
         cache.set("berthine_fx_" + source, data, RATE_CACHE_SECONDS)
         return data
-    except (URLError, HTTPError, TimeoutError, ValueError, KeyError, json.JSONDecodeError):
+    except (URLError, HTTPError, TimeoutError, ValueError, KeyError, InvalidOperation, json.JSONDecodeError):
         logger.warning("FX service unavailable for %s; using indicative fallback.", source)
         return None
 
